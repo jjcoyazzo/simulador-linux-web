@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador de Comandos Linux</title>
+<style>
+    body {
+        background-color: #111;
+        color: #0f0;
+        font-family: monospace;
+        padding: 20px;
+    }
+    #terminal {
+        border: 1px solid #0f0;
+        padding: 15px;
+        height: 300px;
+        overflow-y: auto;
+    }
+    input {
+        width: 100%;
+        background: black;
+        color: #0f0;
+        border: none;
+        font-family: monospace;
+        font-size: 16px;
+    }
+</style>
+</head>
+<body>
+
+<h2>Simulador de Terminal Linux</h2>
+
+<div id="terminal">
+Bienvenido al simulador.<br>
+Escribe <b>ls</b> para comenzar.
+</div>
+
+<input type="text" id="comando" autofocus placeholder="Escribe un comando...">
+
+<script>
+const terminal = document.getElementById("terminal");
+const input = document.getElementById("comando");
+
+input.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        let comando = input.value.trim();
+        terminal.innerHTML += "<br>> " + comando;
+
+        if (comando === "ls") {
+            terminal.innerHTML += "<br>archivo.txt  secreto.txt";
+        } else if (comando === "cd secreto.txt") {
+            terminal.innerHTML += "<br>Error: no es un directorio";
+        } else if (comando === "cat secreto.txt") {
+            terminal.innerHTML += "<br>¡Felicidades! Encontraste el secreto 🎉";
+        } else {
+            terminal.innerHTML += "<br>Comando no reconocido";
+        }
+
+        input.value = "";
+        terminal.scrollTop = terminal.scrollHeight;
+    }
+});
+</script>
+
+</body>
+</html>
